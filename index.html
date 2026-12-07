@@ -166,8 +166,8 @@ const projects = [
   title: " مشروع الجرائم السيبرانية ",
   student: "نورة العتيبي",
   description: "التوعية بالمخاطر الرقمية وحماية الحسابات .",
-  image: "https://placehold.co/600x350/102d4c/55e4ed?text=AI+Project",
-  link: "#"
+  image: "images/iStock-2153383852.jpg",
+  link: "video/WhatsApp Video 2026-12-06 at 10.29.52.mp4"
  },
 
  {
@@ -278,6 +278,65 @@ document.getElementById("search").addEventListener("input", function() {
 });
 
 </script>
+<div id="videoModal" class="video-modal">
+  <div class="video-content">
+    <span class="close-btn" onclick="closeVideo()">×</span>
+    <video id="projectVideo" controls>
+    </video>
+  </div>
+</div>
 
+<style>
+.video-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0,0,0,.9);
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.video-content {
+  position: relative;
+  width: 90%;
+  max-width: 750px;
+}
+
+.video-content video {
+  width: 100%;
+  border-radius: 15px;
+}
+
+.close-btn {
+  position: absolute;
+  right: 0;
+  top: -45px;
+  color: white;
+  font-size: 35px;
+  cursor: pointer;
+}
+</style>
+
+<script>
+function showVideo(video) {
+  const modal = document.getElementById("videoModal");
+  const player = document.getElementById("projectVideo");
+
+  player.src = video;
+  modal.style.display = "flex";
+  player.play();
+}
+
+function closeVideo() {
+  const modal = document.getElementById("videoModal");
+  const player = document.getElementById("projectVideo");
+
+  player.pause();
+  player.src = "";
+  modal.style.display = "none";
+}
+</script>
 </body>
 </html>
