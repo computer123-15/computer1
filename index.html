@@ -158,7 +158,7 @@ const projects = [
   title: " app inventor ",
   student: "لميس عقيلي ولينا الشريدة",
   description: "تطبيقات على الاجهزة الذكيه .",
-  image: "images/game.png",
+  image: "images/images app inv.png",
   link: "https://wserve1.appinventor.mit.edu/#run"
  },
 
@@ -174,7 +174,7 @@ const projects = [
   title: "مشروع الأردوينو ",
   student: "روز القحطاني و طيبه البعيجان",
   description: "الكشف المبكر للأمطار وارسال تنبية سريع ",
-  image: "https://placehold.co/600x350/102d4c/55e4ed?text=AI+Project",
+  image: "images/arduino.jpg",
   link: "#"
  },
  
@@ -183,15 +183,15 @@ const projects = [
   title: "الواقع المعزز",
   student: "ألين الرويلي وحياة الغويني",
   description: "دمج العناصر الرقمية مع الواقع بشكل تفاعلي .",
-  image: "https://placehold.co/600x350/102d4c/55e4ed?text=App+Project",
-  link: "#"
+  image: "images/cube.jpg",
+  link: "video/WhatsApp Video 2026-12-06 at 10.29.05.mp4"
  } ,
 
   {
   title: "اخنبار كلمة السر",
   student: "وريف البكر ",
   description: "قياس قوة كلمة المرور ومقاومتها الاختراق  .",
-  image: "https://placehold.co/600x350/102d4c/55e4ed?text=App+Project",
+  image: "images/pngtree-password.png",
   link: "#"
  } ,
 
@@ -199,7 +199,7 @@ const projects = [
   title: "برمجة سويفت",
   student: "ديم الشهري ورغد الثبيتي ",
   description: "تصميم تطبيق عملي ب لغة swift .",
-  image: "https://placehold.co/600x350/102d4c/55e4ed?text=App+Project",
+  image: "images/swift.jpg",
   link: "#"
  } ,
  
@@ -245,11 +245,21 @@ function displayProjects(list) {
   const description = document.createElement("p");
   description.textContent = project.description;
 
-  const link = document.createElement("a");
-  link.href = project.link;
+ const link = document.createElement("a");
+
+link.href = project.link;
+link.textContent = "عرض المشروع";
+
+if (project.link.endsWith(".mp4")) {
+  link.href = "#";
+  link.onclick = function(e) {
+    e.preventDefault();
+    showVideo(project.link);
+  };
+} else {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
-  link.textContent = "عرض المشروع";
+}
 
   content.append(title, student, description, link);
   card.append(img, content);
@@ -337,6 +347,11 @@ function closeVideo() {
   player.src = "";
   modal.style.display = "none";
 }
+ document.getElementById("videoModal").onclick = function(e) {
+  if (e.target === this) {
+    closeVideo();
+  }
+};
 </script>
 </body>
 </html>
